@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  frontend:
+    image: myfront:latest
+    container_name: myfront
+    restart: unless-stopped
+    networks:
+      - app
+    environment:
+      
+      VITE_API_URL: "http://37.32.25.44:3000"
+    ports:
+      
+      - "8080:8080"
+
+networks:
+  app:
+    external: true
